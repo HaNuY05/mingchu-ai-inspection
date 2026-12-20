@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统设置 · 明厨亮灶 AI 巡检系统（静态版）</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">明厨亮灶</div>
+        <div class="brand-sub">后厨食安 AI 巡检</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">工作台</div>
+      <a class="nav-item" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2Z"/><path d="m21 10-6 3 6 3v-6Z"/></svg>
+        <span>实时巡检</span>
+      </a>
+      <a class="nav-item" href="staff.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>员工档案</span>
+      </a>
+      <a class="nav-item" href="report.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-6"/></svg>
+        <span>巡检日报</span>
+      </a>
+      <div class="nav-label nav-label-2">系统</div>
+      <a class="nav-item active" href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.5.57.88 1.1 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>系统设置</span>
+      </a>
+    </nav>
+
+    <div class="side-status">
+      <div class="side-status-title">系统状态</div>
+      <div class="side-status-row"><i class="dot amber" id="dot-api"></i><span>百度 AI 接口</span><em id="txt-api">需本地后端</em></div>
+      <div class="side-status-row"><i class="dot green" id="dot-cam"></i><span>摄像头</span><em id="txt-cam">静态回放</em></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <nav class="crumbs"><span>首页</span><i>/</i><span class="cur">系统设置</span></nav>
+      </div>
+      <div class="topbar-right">
+        <span class="pill pill-idle" id="run-pill"><i class="dot"></i>待机中</span>
+        <span class="clock" id="clock">--:--:--</span>
+        <span class="user-chip"><span class="avatar">韩</span>韩宇</span>
+      </div>
+    </header>
+
+    <div class="tabs-bar">
+      <a class="tab" href="index.html">实时巡检</a>
+      <a class="tab" href="staff.html">员工档案</a>
+      <a class="tab" href="report.html">巡检日报</a>
+      <a class="tab active" href="settings.html">系统设置</a>
+    </div>
+
+    <main class="content">
+      <div class="page-head">
+        <h1>系统设置</h1>
+        <p>参数配置 · 检测开关 · 语音播报（静态版：设置保存在浏览器本地）</p>
+      </div>
+
+      <form class="settings-form" id="settings-form">
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>静态版说明</h2>
+              <p class="muted">本页由 GitHub Pages 托管，只有前端页面；接口密钥、真实 AI 识别与摄像头接入需在本地运行 Flask 后端（见仓库 README）</p>
+            </div>
+          </div>
+          <p class="form-tip">这里的设置保存在当前浏览器（localStorage），会同步影响实时巡检页显示的阈值、冷却与检测项目和日报页的浏览器语音播报参数。</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>视频源</h2>
+              <p class="muted">静态版仅保存参数；真实视频源在本地后端的同一位置配置</p>
+            </div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <label class="field">
+              <span>视频源</span>
+              <input class="input" id="set-source" placeholder="0 表示本机摄像头，也可填视频文件路径">
+            </label>
+            <label class="field">
+              <span>摄像头名称</span>
+              <input class="input" id="set-camera-name" placeholder="后厨 1 号">
+            </label>
+          </div>
+          <div class="switch-list" style="margin-top:8px">
+            <label class="switch-row">
+              <span class="switch-text"><b>演示模式</b><em>本地后端的演示模式开关（静态版仅保存）</em></span>
+              <input type="checkbox" class="switch" id="set-mock">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>巡检参数</h2>
+              <p class="muted">控制调用频率与告警灵敏度（静态版仅用于页面显示）</p>
+            </div>
+          </div>
+          <div class="form-grid form-grid-4">
+            <label class="field">
+              <span>巡检间隔（秒）</span>
+              <input class="input" id="set-interval" type="number" min="1" value="10">
+            </label>
+            <label class="field">
+              <span>置信度阈值</span>
+              <input class="input" id="set-threshold" type="number" step="0.05" min="0" max="1" value="0.8">
+            </label>
+            <label class="field">
+              <span>告警冷却（秒）</span>
+              <input class="input" id="set-cooldown" type="number" min="0" value="120">
+            </label>
+            <label class="field">
+              <span>离岗判定（分钟）</span>
+              <input class="input" id="set-absence" type="number" min="1" value="10">
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>检测项目</h2>
+              <p class="muted">关闭的项目不告警，也不语音播报</p>
+            </div>
+          </div>
+          <div class="switch-list">
+            <label class="switch-row">
+              <span class="switch-text"><b>未戴口罩</b><em>face_mask = 无口罩，置信度达标时告警</em></span>
+              <input type="checkbox" class="switch" id="set-mask" checked>
+            </label>
+            <label class="switch-row">
+              <span class="switch-text"><b>吸烟</b><em>smoke = 吸烟</em></span>
+              <input type="checkbox" class="switch" id="set-smoke" checked>
+            </label>
+            <label class="switch-row">
+              <span class="switch-text"><b>使用手机</b><em>cellphone = 看手机 / 打电话</em></span>
+              <input type="checkbox" class="switch" id="set-phone" checked>
+            </label>
+            <label class="switch-row">
+              <span class="switch-text"><b>未戴帽</b><em>headwear = 无帽</em></span>
+              <input type="checkbox" class="switch" id="set-headwear" checked>
+            </label>
+            <label class="switch-row">
+              <span class="switch-text"><b>现场语音提醒</b><em>发现违规时通过音箱播报提示语（本地后端生效）</em></span>
+              <input type="checkbox" class="switch" id="set-voice" checked>
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>语音播报</h2>
+              <p class="muted">静态版使用浏览器自带的语音合成（Web Speech API）试听与播报日报</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-voice-test">试听</button>
+          </div>
+          <div class="form-grid form-grid-4">
+            <label class="field">
+              <span>音色</span>
+              <select class="input" id="set-voice-per">
+                <option value="">浏览器默认中文语音</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>语速（0-15）</span>
+              <input class="input" id="set-voice-spd" type="number" min="0" max="15" value="5">
+            </label>
+            <label class="field">
+              <span>音量（0-15）</span>
+              <input class="input" id="set-voice-vol" type="number" min="0" max="15" value="5">
+            </label>
+            <label class="field">
+              <span>音调（0-15）</span>
+              <input class="input" id="set-voice-pit" type="number" min="0" max="15" value="5">
+            </label>
+          </div>
+          <p class="form-tip" id="voice-tip">点击「试听」会用当前表单中的音色与参数合成一句话并播放（语速 5→正常，0→最慢，15→最快）。</p>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btn-save-settings">保存设置</button>
+        </div>
+
+      </form>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/js/static.js"></script>
+</body>
+</html>

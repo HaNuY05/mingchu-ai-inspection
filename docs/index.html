@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>实时巡检 · 明厨亮灶 AI 巡检系统（静态版）</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">明厨亮灶</div>
+        <div class="brand-sub">后厨食安 AI 巡检</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">工作台</div>
+      <a class="nav-item active" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2Z"/><path d="m21 10-6 3 6 3v-6Z"/></svg>
+        <span>实时巡检</span>
+      </a>
+      <a class="nav-item" href="staff.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>员工档案</span>
+      </a>
+      <a class="nav-item" href="report.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-6"/></svg>
+        <span>巡检日报</span>
+      </a>
+      <div class="nav-label nav-label-2">系统</div>
+      <a class="nav-item" href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.5.57.88 1.1 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>系统设置</span>
+      </a>
+    </nav>
+
+    <div class="side-status">
+      <div class="side-status-title">系统状态</div>
+      <div class="side-status-row"><i class="dot amber" id="dot-api"></i><span>百度 AI 接口</span><em id="txt-api">需本地后端</em></div>
+      <div class="side-status-row"><i class="dot green" id="dot-cam"></i><span>摄像头</span><em id="txt-cam">静态回放</em></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <nav class="crumbs"><span>首页</span><i>/</i><span class="cur">实时巡检</span></nav>
+      </div>
+      <div class="topbar-right">
+        <span class="pill pill-idle" id="run-pill"><i class="dot"></i>待机中</span>
+        <span class="clock" id="clock">--:--:--</span>
+        <span class="user-chip"><span class="avatar">韩</span>韩宇</span>
+      </div>
+    </header>
+
+    <div class="tabs-bar">
+      <a class="tab active" href="index.html">实时巡检</a>
+      <a class="tab" href="staff.html">员工档案</a>
+      <a class="tab" href="report.html">巡检日报</a>
+      <a class="tab" href="settings.html">系统设置</a>
+    </div>
+
+    <main class="content">
+      <div class="page-head">
+        <h1>实时巡检</h1>
+        <p>摄像头接入 · 人员规范识别 · 语音提醒（GitHub Pages 静态版：回放 2026-12-20 实测画面与识别记录）</p>
+      </div>
+
+      <!-- 顶部数据卡片 -->
+      <section class="summary-bar">
+        <span class="summary-title">今日巡检概况</span>
+        <div class="summary-items">
+          <span class="sum"><i>今日告警</i><b id="st-alerts">0</b></span>
+          <span class="sum"><i>未处理</i><b id="st-pending">0</b></span>
+          <span class="sum"><i>当前在岗</i><b id="st-duty">0</b></span>
+          <span class="sum"><i>巡检次数</i><b id="st-checks">0</b></span>
+        </div>
+        <span class="summary-note" id="st-alerts-hint">静态版回放 2026-12-20 实测数据</span>
+      </section>
+
+      <!-- 实况 + 当前人员 -->
+      <section class="live-grid">
+        <div class="card video-card">
+          <div class="card-head">
+            <div>
+              <h2>后厨实况</h2>
+              <p class="muted" id="video-sub">后厨 1 号</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-ghost" id="btn-source">切换视频源</button>
+              <button class="btn btn-primary" id="btn-toggle">开始巡检</button>
+            </div>
+          </div>
+          <div class="video-stage" id="video-stage">
+            <img id="video-feed" class="video-feed" alt="示例后厨视频抽帧">
+            <div class="video-placeholder" id="video-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2Z"/><path d="m21 10-6 3 6 3v-6Z"/></svg>
+              <p>实时画面预览</p>
+              <span id="video-tip">点击「开始巡检」回放示例后厨画面</span>
+            </div>
+            <span class="live-tag"><i></i>LIVE</span>
+            <div class="video-meta">
+              <span id="meta-now">--</span>
+              <span id="meta-interval">巡检间隔 10s · 静态回放</span>
+            </div>
+          </div>
+          <div class="video-foot">
+            <span class="foot-item"><i class="dot green"></i><span id="foot-types">检测：口罩 / 吸烟 / 手机 / 戴帽</span></span>
+            <span class="foot-item" id="foot-threshold">置信度阈值 0.8</span>
+            <span class="foot-item" id="foot-cooldown">冷却 2 分钟</span>
+          </div>
+        </div>
+
+        <div class="card person-card">
+          <div class="card-head">
+            <div>
+              <h2>当前画面</h2>
+              <p class="muted">人体分析返回结果（实测样本）</p>
+            </div>
+            <span class="chip-chip" id="person-count">0 人</span>
+          </div>
+          <div class="person-list" id="person-list"></div>
+        </div>
+      </section>
+
+      <!-- 告警列表 -->
+      <section class="card alerts-card">
+        <div class="card-head">
+          <div>
+            <h2>最新告警</h2>
+            <p class="muted">发现违规自动截图留痕（2026-12-20 实测 15 条）</p>
+          </div>
+          <div class="seg" id="alert-filter">
+            <button class="seg-btn active" data-status="all">全部</button>
+            <button class="seg-btn" data-status="0">未处理</button>
+            <button class="seg-btn" data-status="1">已处理</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>问题类型</th>
+                <th>置信度</th>
+                <th>摄像头</th>
+                <th>截图</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="alert-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/js/static.js"></script>
+</body>
+</html>

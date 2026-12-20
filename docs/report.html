@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>巡检日报 · 明厨亮灶 AI 巡检系统（静态版）</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">明厨亮灶</div>
+        <div class="brand-sub">后厨食安 AI 巡检</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">工作台</div>
+      <a class="nav-item" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2Z"/><path d="m21 10-6 3 6 3v-6Z"/></svg>
+        <span>实时巡检</span>
+      </a>
+      <a class="nav-item" href="staff.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>员工档案</span>
+      </a>
+      <a class="nav-item active" href="report.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-6"/></svg>
+        <span>巡检日报</span>
+      </a>
+      <div class="nav-label nav-label-2">系统</div>
+      <a class="nav-item" href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.5.57.88 1.1 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>系统设置</span>
+      </a>
+    </nav>
+
+    <div class="side-status">
+      <div class="side-status-title">系统状态</div>
+      <div class="side-status-row"><i class="dot amber" id="dot-api"></i><span>百度 AI 接口</span><em id="txt-api">需本地后端</em></div>
+      <div class="side-status-row"><i class="dot green" id="dot-cam"></i><span>摄像头</span><em id="txt-cam">静态回放</em></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <nav class="crumbs"><span>首页</span><i>/</i><span class="cur">巡检日报</span></nav>
+      </div>
+      <div class="topbar-right">
+        <span class="pill pill-idle" id="run-pill"><i class="dot"></i>待机中</span>
+        <span class="clock" id="clock">--:--:--</span>
+        <span class="user-chip"><span class="avatar">韩</span>韩宇</span>
+      </div>
+    </header>
+
+    <div class="tabs-bar">
+      <a class="tab" href="index.html">实时巡检</a>
+      <a class="tab" href="staff.html">员工档案</a>
+      <a class="tab active" href="report.html">巡检日报</a>
+      <a class="tab" href="settings.html">系统设置</a>
+    </div>
+
+    <main class="content">
+      <div class="page-head">
+        <h1>巡检日报</h1>
+        <p>按天汇总告警与巡检情况（静态版：由 2026-12-20 实测数据在前端实时统计）</p>
+      </div>
+
+      <section class="card toolbar-card">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <label class="date-field">
+              <span>日期</span>
+              <input type="date" class="input input-sm" id="report-date" value="2026-12-20">
+            </label>
+            <button class="btn btn-ghost" id="btn-report-query">查询</button>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-ghost" id="btn-report-speak">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              语音播报
+            </button>
+            <button class="btn btn-primary" id="btn-report-export">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              导出 Excel
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-bar">
+        <span class="summary-title">当日概况</span>
+        <div class="summary-items">
+          <span class="sum"><i>当日告警</i><b id="rp-total">0</b></span>
+          <span class="sum"><i>已处理</i><b id="rp-done">0</b></span>
+          <span class="sum"><i>巡检次数</i><b id="rp-checks">0</b></span>
+        </div>
+        <span class="summary-note" id="rp-total-hint">—</span>
+      </section>
+
+      <section class="report-grid">
+        <div class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>时段分布</h2>
+              <p class="muted">按小时统计告警次数</p>
+            </div>
+          </div>
+          <div class="bar-chart" id="hour-chart"></div>
+          <div class="chart-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+        </div>
+
+        <div class="card type-card">
+          <div class="card-head">
+            <div>
+              <h2>问题类型</h2>
+              <p class="muted">按类型统计占比</p>
+            </div>
+          </div>
+          <div class="type-list" id="type-list"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>巡检日报</h2>
+            <p class="muted">自动生成的文字摘要</p>
+          </div>
+        </div>
+        <p class="report-text" id="report-text">--</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/js/static.js"></script>
+</body>
+</html>
