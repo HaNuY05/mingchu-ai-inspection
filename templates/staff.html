@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="summary-bar">
+  <span class="summary-title">员工概况</span>
+  <div class="summary-items">
+    <span class="sum"><i>在册员工</i><b id="st-staff-total">0</b></span>
+    <span class="sum"><i>即将到期</i><b id="st-staff-soon">0</b></span>
+    <span class="sum"><i>已过期</i><b id="st-staff-expired">0</b></span>
+  </div>
+  <span class="summary-note">健康证 30 天内到期计为即将到期</span>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2>员工档案</h2>
+      <p class="muted">拍身份证自动识别姓名和身份证号</p>
+    </div>
+    <div class="card-actions">
+      <input class="input input-sm" id="staff-search" placeholder="搜索姓名 / 身份证号">
+      <button class="btn btn-primary" id="btn-add-staff">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        新增员工
+      </button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>姓名</th>
+          <th>性别</th>
+          <th>身份证号</th>
+          <th>健康证到期</th>
+          <th>状态</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="staff-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 新增员工弹窗 -->
+<div class="modal-mask" id="staff-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>新增员工</h3>
+      <button class="icon-btn" id="btn-close-modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="file" id="idcard-file" accept="image/*" hidden>
+      <div class="upload-box" id="idcard-upload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4"/><path d="M14 14h4"/></svg>
+        <p>上传 / 拍摄身份证人像面</p>
+        <span>自动识别姓名、性别、身份证号</span>
+      </div>
+      <div class="form-grid">
+        <label class="field"><span>姓名</span><input class="input" id="f-name" placeholder="识别后自动填入"></label>
+        <label class="field"><span>性别</span><input class="input" id="f-gender" placeholder="识别后自动填入"></label>
+        <label class="field span-2"><span>身份证号</span><input class="input" id="f-idno" placeholder="识别后自动填入"></label>
+        <label class="field span-2"><span>健康证有效期</span><input class="input" id="f-health" type="date"></label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="btn-cancel-modal">取消</button>
+      <button class="btn btn-primary" id="btn-save-staff">保存</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

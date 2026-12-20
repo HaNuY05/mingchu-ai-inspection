@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行时数据（含 API 密钥与本机数据库，切勿提交）
+data/
+
+# 旧版本界面备份
+_versions/
+
+# 日志与临时文件
+*.log
+*.tmp

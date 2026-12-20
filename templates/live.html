@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 顶部数据卡片 -->
+<section class="summary-bar">
+  <span class="summary-title">今日巡检概况</span>
+  <div class="summary-items">
+    <span class="sum"><i>今日告警</i><b id="st-alerts">0</b></span>
+    <span class="sum"><i>未处理</i><b id="st-pending">0</b></span>
+    <span class="sum"><i>当前在岗</i><b id="st-duty">0</b></span>
+    <span class="sum"><i>巡检次数</i><b id="st-checks">0</b></span>
+  </div>
+  <span class="summary-note" id="st-alerts-hint">每 10 秒一次 · 帧差过滤</span>
+</section>
+
+<!-- 实况 + 当前人员 -->
+<section class="live-grid">
+  <div class="card video-card">
+    <div class="card-head">
+      <div>
+        <h2>后厨实况</h2>
+        <p class="muted" id="video-sub">后厨 1 号</p>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-ghost" id="btn-source">切换视频源</button>
+        <button class="btn btn-primary" id="btn-toggle">开始巡检</button>
+      </div>
+    </div>
+    <div class="video-stage" id="video-stage">
+      <img id="video-feed" class="video-feed" alt="">
+      <div class="video-placeholder" id="video-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2Z"/><path d="m21 10-6 3 6 3v-6Z"/></svg>
+        <p>实时画面预览</p>
+        <span id="video-tip">巡检开始后在此显示摄像头画面</span>
+      </div>
+      <span class="live-tag"><i></i>LIVE</span>
+      <div class="video-meta">
+        <span id="meta-now">--</span>
+        <span id="meta-interval">巡检间隔 10s</span>
+      </div>
+    </div>
+    <div class="video-foot">
+      <span class="foot-item"><i class="dot green"></i><span id="foot-types">检测：口罩 / 吸烟 / 手机 / 戴帽</span></span>
+      <span class="foot-item" id="foot-threshold">置信度阈值 0.8</span>
+      <span class="foot-item" id="foot-cooldown">冷却 2 分钟</span>
+    </div>
+  </div>
+
+  <div class="card person-card">
+    <div class="card-head">
+      <div>
+        <h2>当前画面</h2>
+        <p class="muted">人体分析返回结果</p>
+      </div>
+      <span class="chip-chip" id="person-count">0 人</span>
+    </div>
+    <div class="person-list" id="person-list"></div>
+  </div>
+</section>
+
+<!-- 告警列表 -->
+<section class="card alerts-card">
+  <div class="card-head">
+    <div>
+      <h2>最新告警</h2>
+      <p class="muted">发现违规自动截图留痕</p>
+    </div>
+    <div class="seg" id="alert-filter">
+      <button class="seg-btn active" data-status="all">全部</button>
+      <button class="seg-btn" data-status="0">未处理</button>
+      <button class="seg-btn" data-status="1">已处理</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>时间</th>
+          <th>问题类型</th>
+          <th>置信度</th>
+          <th>摄像头</th>
+          <th>截图</th>
+          <th>状态</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="alert-body"></tbody>
+    </table>
+  </div>
+</section>
+
+{% endblock %}

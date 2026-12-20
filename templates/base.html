@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }} · 明厨亮灶 AI 巡检系统</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">明厨亮灶</div>
+        <div class="brand-sub">后厨食安 AI 巡检</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">工作台</div>
+      <a class="nav-item {{ 'active' if active == 'live' }}" href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2Z"/><path d="m21 10-6 3 6 3v-6Z"/></svg>
+        <span>实时巡检</span>
+      </a>
+      <a class="nav-item {{ 'active' if active == 'staff' }}" href="/staff">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>员工档案</span>
+      </a>
+      <a class="nav-item {{ 'active' if active == 'report' }}" href="/report">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-6"/></svg>
+        <span>巡检日报</span>
+      </a>
+      <div class="nav-label nav-label-2">系统</div>
+      <a class="nav-item {{ 'active' if active == 'settings' }}" href="/settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.5.57.88 1.1 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>系统设置</span>
+      </a>
+    </nav>
+
+    <div class="side-status">
+      <div class="side-status-title">系统状态</div>
+      <div class="side-status-row"><i class="dot" id="dot-api"></i><span>百度 AI 接口</span><em id="txt-api">--</em></div>
+      <div class="side-status-row"><i class="dot" id="dot-cam"></i><span>摄像头</span><em id="txt-cam">--</em></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <nav class="crumbs"><span>首页</span><i>/</i><span class="cur">{{ page_title }}</span></nav>
+      </div>
+      <div class="topbar-right">
+        <span class="pill pill-run" id="run-pill"><i class="dot"></i>系统运行中</span>
+        <span class="clock" id="clock">--:--:--</span>
+        <span class="user-chip"><span class="avatar">韩</span>韩宇</span>
+      </div>
+    </header>
+
+    <div class="tabs-bar">
+      <a class="tab {{ 'active' if active == 'live' }}" href="/">实时巡检</a>
+      <a class="tab {{ 'active' if active == 'staff' }}" href="/staff">员工档案</a>
+      <a class="tab {{ 'active' if active == 'report' }}" href="/report">巡检日报</a>
+      <a class="tab {{ 'active' if active == 'settings' }}" href="/settings">系统设置</a>
+    </div>
+
+    <main class="content">
+      <div class="page-head">
+        <h1>{{ page_title }}</h1>
+        <p>{{ page_sub }}</p>
+      </div>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
